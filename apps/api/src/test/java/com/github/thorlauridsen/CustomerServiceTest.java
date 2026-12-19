@@ -30,42 +30,42 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 @Testcontainers
 class CustomerServiceTest {
 
-    @Container
-    @ServiceConnection
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:18");
+	@Container
+	@ServiceConnection
+	static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:18");
 
-    @Autowired
-    private CustomerService customerService;
+	@Autowired
+	private CustomerService customerService;
 
-    @Test
-    void getCustomerWithRandomIdReturnsNotFound() {
-        val id = UUID.randomUUID();
-        assertThrows(CustomerNotFoundException.class, () -> customerService.findById(id));
-    }
+	@Test
+	void getCustomerWithRandomIdReturnsNotFound() {
+		val id = UUID.randomUUID();
+		assertThrows(CustomerNotFoundException.class, () -> customerService.findById(id));
+	}
 
-    @ParameterizedTest
-    @ValueSource(strings = {
-            "alice@gmail.com",
-            "bob@gmail.com"
-    })
-    void saveCustomerAndGetCustomerSuccess(String mail) throws CustomerNotFoundException {
-        val customer = new CustomerInput(mail);
+	@ParameterizedTest
+	@ValueSource(strings = {
+		"alice@gmail.com",
+		"bob@gmail.com"
+	})
+	void saveCustomerAndGetCustomerSuccess(String mail) throws CustomerNotFoundException {
+		val customer = new CustomerInput(mail);
 
-        val savedCustomer = customerService.save(customer);
-        assertCustomer(savedCustomer, mail);
+		val savedCustomer = customerService.save(customer);
+		assertCustomer(savedCustomer, mail);
 
-        val fetchedCustomer = customerService.findById(savedCustomer.id());
-        assertCustomer(fetchedCustomer, mail);
-    }
+		val fetchedCustomer = customerService.findById(savedCustomer.id());
+		assertCustomer(fetchedCustomer, mail);
+	}
 
-    /// Ensure that the customer is not null and that the id is not null.
-    /// Assert that the mail is equal to the expected mail.
-    ///
-    /// @param customer     [Customer]
-    /// @param expectedMail Expected mail of the customer.
-    private void assertCustomer(Customer customer, String expectedMail) {
-        assertNotNull(customer);
-        assertNotNull(customer.id());
-        assertEquals(expectedMail, customer.mail());
-    }
+	/// Ensure that the customer is not null and that the id is not null.
+	/// Assert that the mail is equal to the expected mail.
+	///
+	/// @param customer     [Customer]
+	/// @param expectedMail Expected mail of the customer.
+	private void assertCustomer(Customer customer, String expectedMail) {
+		assertNotNull(customer);
+		assertNotNull(customer.id());
+		assertEquals(expectedMail, customer.mail());
+	}
 }

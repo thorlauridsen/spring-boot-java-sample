@@ -12,24 +12,24 @@ import jakarta.validation.constraints.NotBlank;
 ///
 /// @param mail Mail as string of the customer.
 @Schema(
-        description = "Data transfer object for creating a new customer",
-        example = """
-                {
-                    "mail": "bob@gmail.com"
-                }
-                """
+	description = "Data transfer object for creating a new customer",
+	example = """
+		{
+		    "mail": "bob@gmail.com"
+		}
+		"""
 )
 public record CustomerInputDto(
-        @NotBlank(message = "Email is required")
-        @Email(message = "Invalid email format")
-        @JsonProperty("mail")
-        String mail
+	@NotBlank(message = "Email is required")
+	@Email(message = "Invalid email format")
+	@JsonProperty("mail")
+	String mail
 ) {
 
-    /// Converts the DTO to a model.
-    ///
-    /// @return [CustomerInput] model.
-    public CustomerInput toModel() {
-        return new CustomerInput(mail());
-    }
+	/// Converts the DTO to a model.
+	///
+	/// @return [CustomerInput] model.
+	public CustomerInput toModel() {
+		return new CustomerInput(mail());
+	}
 }

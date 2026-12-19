@@ -19,36 +19,36 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @SpringBootTest
 class CustomerRepoTest {
 
-    @Autowired
-    private ICustomerRepo customerRepo;
+	@Autowired
+	private ICustomerRepo customerRepo;
 
-    @ParameterizedTest
-    @ValueSource(strings = {
-            "alice@gmail.com",
-            "bob@gmail.com"
-    })
-    void saveCustomer_getCustomer_success(String mail) {
-        val customer = new CustomerInput(mail);
+	@ParameterizedTest
+	@ValueSource(strings = {
+		"alice@gmail.com",
+		"bob@gmail.com"
+	})
+	void saveCustomer_getCustomer_success(String mail) {
+		val customer = new CustomerInput(mail);
 
-        val savedCustomer = customerRepo.save(customer);
+		val savedCustomer = customerRepo.save(customer);
 
-        assertNotNull(savedCustomer);
-        assertNotNull(savedCustomer.id());
-        assertEquals(mail, savedCustomer.mail());
+		assertNotNull(savedCustomer);
+		assertNotNull(savedCustomer.id());
+		assertEquals(mail, savedCustomer.mail());
 
-        val optionalCustomer = customerRepo.findById(savedCustomer.id());
-        assertTrue(optionalCustomer.isPresent());
+		val optionalCustomer = customerRepo.findById(savedCustomer.id());
+		assertTrue(optionalCustomer.isPresent());
 
-        val foundCustomer = optionalCustomer.get();
-        assertNotNull(foundCustomer);
-        assertEquals(savedCustomer.id(), foundCustomer.id());
-        assertEquals(mail, foundCustomer.mail());
-    }
+		val foundCustomer = optionalCustomer.get();
+		assertNotNull(foundCustomer);
+		assertEquals(savedCustomer.id(), foundCustomer.id());
+		assertEquals(mail, foundCustomer.mail());
+	}
 
-    @Test
-    void getCustomer_nonExistentId_returnsEmpty() {
-        val id = UUID.randomUUID();
-        val customer = customerRepo.findById(id);
-        assertTrue(customer.isEmpty());
-    }
+	@Test
+	void getCustomer_nonExistentId_returnsEmpty() {
+		val id = UUID.randomUUID();
+		val customer = customerRepo.findById(id);
+		assertTrue(customer.isEmpty());
+	}
 }

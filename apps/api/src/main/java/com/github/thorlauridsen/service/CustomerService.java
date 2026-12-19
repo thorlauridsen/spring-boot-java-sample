@@ -23,30 +23,30 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class CustomerService {
 
-    private final ICustomerRepo customerRepo;
+	private final ICustomerRepo customerRepo;
 
-    /// Save a customer.
-    ///
-    /// @param customerInput [CustomerInput] for creating a customer.
-    /// @return [Customer].
-    public Customer save(CustomerInput customerInput) {
-        log.info("Saving customer with mail: {}", customerInput.mail());
-        return customerRepo.save(customerInput);
-    }
+	/// Save a customer.
+	///
+	/// @param customerInput [CustomerInput] for creating a customer.
+	/// @return [Customer].
+	public Customer save(CustomerInput customerInput) {
+		log.info("Saving customer with mail: {}", customerInput.mail());
+		return customerRepo.save(customerInput);
+	}
 
-    /// Find a customer by id.
-    ///
-    /// @param id UUID of the customer.
-    /// @return [Customer].
-    /// @throws CustomerNotFoundException if the customer is not found.
-    public Customer findById(UUID id) throws CustomerNotFoundException {
-        log.info("Finding customer with id: {}", id);
+	/// Find a customer by id.
+	///
+	/// @param id UUID of the customer.
+	/// @return [Customer].
+	/// @throws CustomerNotFoundException if the customer is not found.
+	public Customer findById(UUID id) throws CustomerNotFoundException {
+		log.info("Finding customer with id: {}", id);
 
-        val customer = customerRepo.findById(id);
-        if (customer.isEmpty()) {
-            throw new CustomerNotFoundException("Customer not found with id: " + id);
-        }
-        log.info("Found customer with id: {}", id);
-        return customer.get();
-    }
+		val customer = customerRepo.findById(id);
+		if (customer.isEmpty()) {
+			throw new CustomerNotFoundException("Customer not found with id: " + id);
+		}
+		log.info("Found customer with id: {}", id);
+		return customer.get();
+	}
 }

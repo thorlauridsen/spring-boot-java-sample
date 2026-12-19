@@ -29,81 +29,81 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @Testcontainers
 class CustomerControllerTest extends BaseControllerTest {
 
-    @Container
-    @ServiceConnection
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:18");
+	@Container
+	@ServiceConnection
+	static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:18");
 
-    @Autowired
-    private JsonMapper jsonMapper;
+	@Autowired
+	private JsonMapper jsonMapper;
 
-    @Test
-    void getCustomer_randomId_returnsNotFound() {
-        val id = UUID.randomUUID();
-        val response = get(CUSTOMER_BASE_ENDPOINT + "/" + id);
+	@Test
+	void getCustomer_randomId_returnsNotFound() {
+		val id = UUID.randomUUID();
+		val response = get(CUSTOMER_BASE_ENDPOINT + "/" + id);
 
-        response.expectStatus().isEqualTo(HttpStatus.NOT_FOUND);
-    }
+		response.expectStatus().isEqualTo(HttpStatus.NOT_FOUND);
+	}
 
-    @ParameterizedTest
-    @ValueSource(strings = {
-            "alice@gmail.com",
-            "bob@gmail.com"
-    })
-    void postCustomer_getCustomer_success(String mail) {
-        val customer = new CustomerInputDto(mail);
-        val json = jsonMapper.writeValueAsString(customer);
-        val response = post(CUSTOMER_BASE_ENDPOINT, json);
-        response.expectStatus().isEqualTo(HttpStatus.CREATED);
+	@ParameterizedTest
+	@ValueSource(strings = {
+		"alice@gmail.com",
+		"bob@gmail.com"
+	})
+	void postCustomer_getCustomer_success(String mail) {
+		val customer = new CustomerInputDto(mail);
+		val json = jsonMapper.writeValueAsString(customer);
+		val response = post(CUSTOMER_BASE_ENDPOINT, json);
+		response.expectStatus().isEqualTo(HttpStatus.CREATED);
 
-        val createdCustomer = response.expectBody(CustomerDto.class).returnResult().getResponseBody();
-        assertNotNull(createdCustomer);
-        assertCustomer(createdCustomer, mail);
+		val createdCustomer = response.expectBody(CustomerDto.class).returnResult().getResponseBody();
+		assertNotNull(createdCustomer);
+		assertCustomer(createdCustomer, mail);
 
-        val response2 = get(CUSTOMER_BASE_ENDPOINT + "/" + createdCustomer.id());
-        response2.expectStatus().isEqualTo(HttpStatus.OK);
+		val response2 = get(CUSTOMER_BASE_ENDPOINT + "/" + createdCustomer.id());
+		response2.expectStatus().isEqualTo(HttpStatus.OK);
 
-        val fetchedCustomer = response2.expectBody(CustomerDto.class).returnResult().getResponseBody();
-        assertCustomer(fetchedCustomer, mail);
-    }
+		val fetchedCustomer = response2.expectBody(CustomerDto.class).returnResult().getResponseBody();
+		assertCustomer(fetchedCustomer, mail);
+	}
 
-    @Test
-    void postCustomer_blankEmail_returnsBadRequest() {
-        val customer = new CustomerInputDto("");
-        val json = jsonMapper.writeValueAsString(customer);
-        val response = post(CUSTOMER_BASE_ENDPOINT, json);
+	@Test
+	void postCustomer_blankEmail_returnsBadRequest() {
+		val customer = new CustomerInputDto("");
+		val json = jsonMapper.writeValueAsString(customer);
+		val response = post(CUSTOMER_BASE_ENDPOINT, json);
 
-        response.expectStatus().isEqualTo(HttpStatus.BAD_REQUEST);
-        val error = response.expectBody(ErrorDto.class).returnResult().getResponseBody();
+		response.expectStatus().isEqualTo(HttpStatus.BAD_REQUEST);
+		val error = response.expectBody(ErrorDto.class).returnResult().getResponseBody();
 
-        assertNotNull(error);
-        assertEquals("Validation failed", error.description());
-        assertTrue(error.fieldErrors().containsKey("mail"));
-        assertEquals("Email is required", error.fieldErrors().get("mail"));
-    }
+		assertNotNull(error);
+		assertEquals("Validation failed", error.description());
+		assertTrue(error.fieldErrors().containsKey("mail"));
+		assertEquals("Email is required", error.fieldErrors().get("mail"));
+	}
 
-    @Test
-    void postCustomer_invalidEmailFormat_returnsBadRequest() {
-        val customer = new CustomerInputDto("invalid-email");
-        val json = jsonMapper.writeValueAsString(customer);
-        val response = post(CUSTOMER_BASE_ENDPOINT, json);
+	@Test
+	void postCustomer_invalidEmailFormat_returnsBadRequest() {
+		val customer = new CustomerInputDto("invalid-email");
+		val json = jsonMapper.writeValueAsString(customer);
+		val response = post(CUSTOMER_BASE_ENDPOINT, json);
 
-        response.expectStatus().isEqualTo(HttpStatus.BAD_REQUEST);
-        val error = response.expectBody(ErrorDto.class).returnResult().getResponseBody();
+		response.expectStatus().isEqualTo(HttpStatus.BAD_REQUEST);
+		val error = response.expectBody(ErrorDto.class).returnResult().getResponseBody();
 
-        assertNotNull(error);
-        assertEquals("Validation failed", error.description());
-        assertTrue(error.fieldErrors().containsKey("mail"));
-        assertEquals("Invalid email format", error.fieldErrors().get("mail"));
-    }
+		assertNotNull(error);
+		assertEquals("Validation failed", error.description());
+		assertTrue(error.fieldErrors().containsKey("mail"));
+		assertEquals("Invalid email format", error.fieldErrors().get("mail"));
+	}
 
-    /// Ensure that the customer is not null and that the id is not null.
-    /// Assert that the mail is equal to the expected mail.
-    ///
-    /// @param customer     [CustomerDto]
-    /// @param expectedMail Expected mail of the customer.
-    private void assertCustomer(CustomerDto customer, String expectedMail) {
-        assertNotNull(customer);
-        assertNotNull(customer.id());
-        assertEquals(expectedMail, customer.mail());
-    }
+	/// Ensure that the customer is not null and that the id is not null.
+	/// Assert that the mail is equal to the expected mail.
+	///
+	/// @param customer     [CustomerDto]
+	/// @param expectedMail Expected mail of the customer.
+	private void assertCustomer(CustomerDto customer, String expectedMail) {
+		assertNotNull(customer);
+		assertNotNull(customer.id());
+		assertEquals(expectedMail, customer.mail());
+	}
 }

@@ -12,24 +12,24 @@ import java.util.UUID;
 /// @param id   UUID of the customer.
 /// @param mail Mail as string of the customer.
 @Schema(
-        description = "Data transfer object for a customer",
-        example = """
-                {
-                    "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-                    "mail": "bob@gmail.com"
-                }
-                """
+	description = "Data transfer object for a customer",
+	example = """
+		{
+		    "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+		    "mail": "bob@gmail.com"
+		}
+		"""
 )
 public record CustomerDto(
-        @JsonProperty("id") UUID id,
-        @JsonProperty("mail") String mail
+	@JsonProperty("id") UUID id,
+	@JsonProperty("mail") String mail
 ) {
 
-    /// Static method to convert an [Customer] model to an [CustomerDto].
-    ///
-    /// @param customer [Customer] to convert.
-    /// @return [CustomerDto].
-    public static CustomerDto fromModel(Customer customer) {
-        return new CustomerDto(customer.id(), customer.mail());
-    }
+	/// Static method to convert an [Customer] model to an [CustomerDto].
+	///
+	/// @param customer [Customer] to convert.
+	/// @return [CustomerDto].
+	public static CustomerDto fromModel(Customer customer) {
+		return new CustomerDto(customer.id(), customer.mail());
+	}
 }
