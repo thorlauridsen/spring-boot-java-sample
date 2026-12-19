@@ -5,14 +5,12 @@ import com.github.thorlauridsen.model.Customer;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.UUID;
 
-/**
- * Data transfer object for customer.
- * This is created to ensure that FasterXML Jackson can serialize and deserialize customers.
- * Represents a customer with an id and an email.
- *
- * @param id   UUID of the customer.
- * @param mail Mail as string of the customer.
- */
+/// Data transfer object for customer.
+/// This is created to ensure that FasterXML Jackson can serialize and deserialize customers.
+/// Represents a customer with an id and an email.
+///
+/// @param id   UUID of the customer.
+/// @param mail Mail as string of the customer.
 @Schema(
         description = "Data transfer object for a customer",
         example = """
@@ -27,12 +25,10 @@ public record CustomerDto(
         @JsonProperty("mail") String mail
 ) {
 
-    /**
-     * Static method to convert an {@link Customer} model to an {@link CustomerDto}.
-     *
-     * @param customer {@link Customer} to convert.
-     * @return {@link CustomerDto}.
-     */
+    /// Static method to convert an [Customer] model to an [CustomerDto].
+    ///
+    /// @param customer [Customer] to convert.
+    /// @return [CustomerDto].
     public static CustomerDto fromModel(Customer customer) {
         return new CustomerDto(customer.id(), customer.mail());
     }

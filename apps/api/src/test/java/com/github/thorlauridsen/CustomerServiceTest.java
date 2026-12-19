@@ -22,11 +22,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-/**
- * Test class for testing the {@link CustomerService}.
- * This class uses the @SpringBootTest annotation to spin up a Spring Boot instance.
- * This ensures that Spring can automatically inject {@link CustomerService} with a {@link CustomerRepo}
- */
+/// Test class for testing the [CustomerService].
+/// This class uses the @SpringBootTest annotation to spin up a Spring Boot instance.
+/// This ensures that Spring can automatically inject [CustomerService] with a [CustomerRepo]
 @ActiveProfiles("postgres")
 @SpringBootTest
 @Testcontainers
@@ -60,13 +58,11 @@ class CustomerServiceTest {
         assertCustomer(fetchedCustomer, mail);
     }
 
-    /**
-     * Ensure that the customer is not null and that the id is not null.
-     * Assert that the mail is equal to the expected mail.
-     *
-     * @param customer     {@link Customer}
-     * @param expectedMail Expected mail of the customer.
-     */
+    /// Ensure that the customer is not null and that the id is not null.
+    /// Assert that the mail is equal to the expected mail.
+    ///
+    /// @param customer     [Customer]
+    /// @param expectedMail Expected mail of the customer.
     private void assertCustomer(Customer customer, String expectedMail) {
         assertNotNull(customer);
         assertNotNull(customer.id());

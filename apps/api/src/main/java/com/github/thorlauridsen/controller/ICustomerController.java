@@ -22,12 +22,10 @@ import java.util.UUID;
 
 import static com.github.thorlauridsen.controller.BaseEndpoint.CUSTOMER_BASE_ENDPOINT;
 
-/**
- * Customer controller interface.
- * This interface defines the endpoints for the customer controller.
- * It also defines the operations which will be used in the OpenAPI documentation.
- * The purpose of this interface is to separate the controller definition from the implementation.
- */
+/// Customer controller interface.
+/// This interface defines the endpoints for the customer controller.
+/// It also defines the operations which will be used in the OpenAPI documentation.
+/// The purpose of this interface is to separate the controller definition from the implementation.
 @Tag(
         name = "Customer Controller",
         description = "API for managing customers"
@@ -35,11 +33,9 @@ import static com.github.thorlauridsen.controller.BaseEndpoint.CUSTOMER_BASE_END
 @RequestMapping(CUSTOMER_BASE_ENDPOINT)
 public interface ICustomerController {
 
-    /**
-     * Save a customer.
-     *
-     * @return {@link ResponseEntity} with {@link CustomerDto}.
-     */
+    /// Save a customer.
+    ///
+    /// @return [ResponseEntity] with [CustomerDto].
     @PostMapping
     @Operation(
             summary = "Create a new customer",
@@ -51,13 +47,11 @@ public interface ICustomerController {
     )
     ResponseEntity<CustomerDto> save(@Valid @RequestBody CustomerInputDto customer);
 
-    /**
-     * Retrieve a customer by ID.
-     *
-     * @param id UUID of the customer to retrieve.
-     * @return {@link ResponseEntity} with {@link CustomerDto}.
-     * @throws CustomerNotFoundException if the customer is not found.
-     */
+    /// Retrieve a customer by ID.
+    ///
+    /// @param id UUID of the customer to retrieve.
+    /// @return [ResponseEntity] with [CustomerDto].
+    /// @throws CustomerNotFoundException if the customer is not found.
     @GetMapping("/{id}")
     @Operation(
             summary = "Retrieve a customer by ID",

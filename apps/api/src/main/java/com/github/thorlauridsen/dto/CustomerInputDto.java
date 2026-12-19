@@ -6,13 +6,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
-/**
- * Data transfer object for creating a customer.
- * This is created to ensure that FasterXML Jackson can serialize and deserialize customers.
- * Contains all the fields for creating a customer.
- *
- * @param mail Mail as string of the customer.
- */
+/// Data transfer object for creating a customer.
+/// This is created to ensure that FasterXML Jackson can serialize and deserialize customers.
+/// Contains all the fields for creating a customer.
+///
+/// @param mail Mail as string of the customer.
 @Schema(
         description = "Data transfer object for creating a new customer",
         example = """
@@ -28,11 +26,9 @@ public record CustomerInputDto(
         String mail
 ) {
 
-    /**
-     * Converts the DTO to a model.
-     *
-     * @return {@link CustomerInput} model.
-     */
+    /// Converts the DTO to a model.
+    ///
+    /// @return [CustomerInput] model.
     public CustomerInput toModel() {
         return new CustomerInput(mail());
     }

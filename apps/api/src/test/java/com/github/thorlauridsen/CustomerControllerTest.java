@@ -22,11 +22,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * Test class for testing the CustomerController.
- * This class extends the BaseControllerTest class so this will spin up a Spring Boot instance for the tests.
- * A local Docker instance is required to run the tests as Testcontainers is used.
- */
+/// Test class for testing the CustomerController.
+/// This class extends the BaseControllerTest class so this will spin up a Spring Boot instance for the tests.
+/// A local Docker instance is required to run the tests as Testcontainers is used.
 @ActiveProfiles("postgres")
 @Testcontainers
 class CustomerControllerTest extends BaseControllerTest {
@@ -98,13 +96,11 @@ class CustomerControllerTest extends BaseControllerTest {
         assertEquals("Invalid email format", error.fieldErrors().get("mail"));
     }
 
-    /**
-     * Ensure that the customer is not null and that the id is not null.
-     * Assert that the mail is equal to the expected mail.
-     *
-     * @param customer     {@link CustomerDto}
-     * @param expectedMail Expected mail of the customer.
-     */
+    /// Ensure that the customer is not null and that the id is not null.
+    /// Assert that the mail is equal to the expected mail.
+    ///
+    /// @param customer     [CustomerDto]
+    /// @param expectedMail Expected mail of the customer.
     private void assertCustomer(CustomerDto customer, String expectedMail) {
         assertNotNull(customer);
         assertNotNull(customer.id());

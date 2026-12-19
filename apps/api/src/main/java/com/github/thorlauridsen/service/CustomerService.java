@@ -10,16 +10,14 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Service;
 
-/**
- * Customer service class.
- * <p>
- * It is annotated with {@link Service} to allow Spring to automatically inject it where needed.
- * This class uses the {@link ICustomerRepo} to interact with the repository.
- * <p>
- * The service class knows nothing about data transfer objects or database entities.
- * It only knows about the model classes and here you can implement business logic.
- * The idea here is to keep the various layers separated.
- */
+/// Customer service class.
+///
+/// It is annotated with [Service] to allow Spring to automatically inject it where needed.
+/// This class uses the [ICustomerRepo] to interact with the repository.
+///
+/// The service class knows nothing about data transfer objects or database entities.
+/// It only knows about the model classes and here you can implement business logic.
+/// The idea here is to keep the various layers separated.
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -27,24 +25,20 @@ public class CustomerService {
 
     private final ICustomerRepo customerRepo;
 
-    /**
-     * Save a customer.
-     *
-     * @param customerInput {@link CustomerInput} for creating a customer.
-     * @return {@link Customer}.
-     */
+    /// Save a customer.
+    ///
+    /// @param customerInput [CustomerInput] for creating a customer.
+    /// @return [Customer].
     public Customer save(CustomerInput customerInput) {
         log.info("Saving customer with mail: {}", customerInput.mail());
         return customerRepo.save(customerInput);
     }
 
-    /**
-     * Find a customer by id.
-     *
-     * @param id UUID of the customer.
-     * @return {@link Customer}.
-     * @throws CustomerNotFoundException if the customer is not found.
-     */
+    /// Find a customer by id.
+    ///
+    /// @param id UUID of the customer.
+    /// @return [Customer].
+    /// @throws CustomerNotFoundException if the customer is not found.
     public Customer findById(UUID id) throws CustomerNotFoundException {
         log.info("Finding customer with id: {}", id);
 

@@ -10,16 +10,14 @@ import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.springframework.stereotype.Repository;
 
-/**
- * Customer repository facade class.
- * <p>
- * This class is a facade for the {@link CustomerJpaRepo}.
- * A service class can use this facade to easily interact with the
- * repository without needing to know about the database entity {@link CustomerEntity}.
- * <p>
- * It is annotated with {@link Repository} to allow Spring to automatically
- * detect it as a bean and inject it where needed.
- */
+/// Customer repository facade class.
+///
+/// This class is a facade for the [CustomerJpaRepo].
+/// A service class can use this facade to easily interact with the
+/// repository without needing to know about the database entity [CustomerEntity].
+///
+/// It is annotated with [Repository] to allow Spring to automatically
+/// detect it as a bean and inject it where needed.
 @Repository
 @RequiredArgsConstructor
 @Slf4j
@@ -27,13 +25,11 @@ public class CustomerRepo implements ICustomerRepo {
 
     private final CustomerJpaRepo jpaRepo;
 
-    /**
-     * Save a customer.
-     * This will create a new {@link CustomerEntity} and save it to the database.
-     *
-     * @param customerInput Input object for creating a customer.
-     * @return {@link Customer} model class.
-     */
+    /// Save a customer.
+    /// This will create a new [CustomerEntity] and save it to the database.
+    ///
+    /// @param customerInput Input object for creating a customer.
+    /// @return [Customer] model class.
     @Override
     public Customer save(CustomerInput customerInput) {
         log.info("Saving customer with mail: {}", customerInput.mail());
@@ -48,13 +44,11 @@ public class CustomerRepo implements ICustomerRepo {
         );
     }
 
-    /**
-     * Find a customer by id.
-     * This method will convert the {@link CustomerEntity} to a {@link Customer} model.
-     *
-     * @param id UUID of the customer.
-     * @return {@link Optional} of {@link Customer}.
-     */
+    /// Find a customer by id.
+    /// This method will convert the [CustomerEntity] to a [Customer] model.
+    ///
+    /// @param id UUID of the customer.
+    /// @return [Optional] of [Customer].
     @Override
     public Optional<Customer> findById(UUID id) {
         log.info("Finding customer with id: {}", id);

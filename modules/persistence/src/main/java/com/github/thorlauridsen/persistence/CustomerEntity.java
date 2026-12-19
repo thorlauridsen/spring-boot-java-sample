@@ -9,10 +9,8 @@ import java.util.UUID;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-/**
- * Customer entity class.
- * Represents a customer with an id and an email.
- */
+/// Customer entity class.
+/// Represents a customer with an id and an email.
 @Entity
 @Getter
 @NoArgsConstructor
@@ -26,11 +24,9 @@ public class CustomerEntity {
     @Column(nullable = false, unique = true)
     private String mail;
 
-    /**
-     * Constructor for customer.
-     *
-     * @param mail Mail as string of the customer.
-     */
+    /// Constructor for customer.
+    ///
+    /// @param mail Mail as string of the customer.
     public CustomerEntity(String mail) {
         this.mail = mail;
     }

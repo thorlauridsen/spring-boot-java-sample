@@ -14,10 +14,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * Test class for testing the {@link ICustomerRepo}.
- * Spins up a Spring Boot context to exercise the repository.
- */
+/// Test class for testing the [ICustomerRepo].
+/// Spins up a Spring Boot context to exercise the repository.
 @SpringBootTest
 class CustomerRepoTest {
 
