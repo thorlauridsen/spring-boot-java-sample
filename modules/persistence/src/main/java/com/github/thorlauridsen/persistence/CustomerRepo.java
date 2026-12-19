@@ -23,46 +23,46 @@ import org.springframework.stereotype.Repository;
 @Slf4j
 public class CustomerRepo implements ICustomerRepo {
 
-    private final CustomerJpaRepo jpaRepo;
+	private final CustomerJpaRepo jpaRepo;
 
-    /// Save a customer.
-    /// This will create a new [CustomerEntity] and save it to the database.
-    ///
-    /// @param customerInput Input object for creating a customer.
-    /// @return [Customer] model class.
-    @Override
-    public Customer save(CustomerInput customerInput) {
-        log.info("Saving customer with mail: {}", customerInput.mail());
+	/// Save a customer.
+	/// This will create a new [CustomerEntity] and save it to the database.
+	///
+	/// @param customerInput Input object for creating a customer.
+	/// @return [Customer] model class.
+	@Override
+	public Customer save(CustomerInput customerInput) {
+		log.info("Saving customer with mail: {}", customerInput.mail());
 
-        val customer = new CustomerEntity(customerInput.mail());
-        val createdCustomer = jpaRepo.save(customer);
-        log.info("Customer saved with id: {}", createdCustomer.getId());
+		val customer = new CustomerEntity(customerInput.mail());
+		val createdCustomer = jpaRepo.save(customer);
+		log.info("Customer saved with id: {}", createdCustomer.getId());
 
-        return new Customer(
-                createdCustomer.getId(),
-                createdCustomer.getMail()
-        );
-    }
+		return new Customer(
+			createdCustomer.getId(),
+			createdCustomer.getMail()
+		);
+	}
 
-    /// Find a customer by id.
-    /// This method will convert the [CustomerEntity] to a [Customer] model.
-    ///
-    /// @param id UUID of the customer.
-    /// @return [Optional] of [Customer].
-    @Override
-    public Optional<Customer> findById(UUID id) {
-        log.info("Finding customer with id: {}", id);
-        val customer = jpaRepo.findById(id);
+	/// Find a customer by id.
+	/// This method will convert the [CustomerEntity] to a [Customer] model.
+	///
+	/// @param id UUID of the customer.
+	/// @return [Optional] of [Customer].
+	@Override
+	public Optional<Customer> findById(UUID id) {
+		log.info("Finding customer with id: {}", id);
+		val customer = jpaRepo.findById(id);
 
-        if (customer.isPresent()) {
-            log.info("Found customer with id: {}", id);
-        } else {
-            log.info("Customer not found with id: {}", id);
-        }
+		if (customer.isPresent()) {
+			log.info("Found customer with id: {}", id);
+		} else {
+			log.info("Customer not found with id: {}", id);
+		}
 
-        return customer.map(customerEntity -> new Customer(
-                customerEntity.getId(),
-                customerEntity.getMail()
-        ));
-    }
+		return customer.map(customerEntity -> new Customer(
+			customerEntity.getId(),
+			customerEntity.getMail()
+		));
+	}
 }

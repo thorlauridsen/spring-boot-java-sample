@@ -17,17 +17,17 @@ import lombok.NoArgsConstructor;
 @Table(name = "customer")
 public class CustomerEntity {
 
-    @Id
-    @GeneratedValue
-    private UUID id;
+	@Id
+	@GeneratedValue
+	private UUID id;
 
-    @Column(nullable = false, unique = true)
-    private String mail;
+	@Column(nullable = false, unique = true)
+	private String mail;
 
-    /// Constructor for customer.
-    ///
-    /// @param mail Mail as string of the customer.
-    public CustomerEntity(String mail) {
-        this.mail = mail;
-    }
+	/// Constructor for customer.
+	///
+	/// @param mail Mail as string of the customer.
+	public CustomerEntity(String mail) {
+		this.mail = mail;
+	}
 }

@@ -5,6 +5,7 @@ package com.github.thorlauridsen.model;
 ///
 /// @param mail Mail as string of the customer.
 public record CustomerInput(
-        String mail
+	String mail
 ) {
+
 }

@@ -9,15 +9,15 @@ import java.util.UUID;
 /// This interface makes it easier to swap out the implementation of the repository if needed.
 public interface ICustomerRepo {
 
-    /// Save a customer in the database.
-    ///
-    /// @param customerInput Input object for creating a customer.
-    /// @return [Customer] model class.
-    Customer save(CustomerInput customerInput);
+	/// Save a customer in the database.
+	///
+	/// @param customerInput Input object for creating a customer.
+	/// @return [Customer] model class.
+	Customer save(CustomerInput customerInput);
 
-    /// Find a customer by id.
-    ///
-    /// @param id UUID of the customer.
-    /// @return [Optional] of [Customer].
-    Optional<Customer> findById(UUID id);
+	/// Find a customer by id.
+	///
+	/// @param id UUID of the customer.
+	/// @return [Optional] of [Customer].
+	Optional<Customer> findById(UUID id);
 }
